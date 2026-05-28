@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Voicer | Voice Rooms</title>
+    <meta
+      name="description"
+      content="Voicer is a lightweight room-based voice app for fast, reliable browser audio chat."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <section class="brand">
+          <p class="kicker">Lightweight WebRTC Voice Rooms</p>
+          <h1>Voicer</h1>
+          <p class="intro">
+            Professional, low-friction voice rooms for pair sessions, standups, and quick calls.
+          </p>
+        </section>
+
+        <aside class="status-card" aria-live="polite">
+          <div class="status-line">
+            <span class="status-dot" id="status-dot"></span>
+            <div>
+              <p class="status-label">Connection</p>
+              <p class="status-message" id="status-text">Not connected.</p>
+            </div>
+          </div>
+        </aside>
+      </header>
+
+      <section class="workspace">
+        <section class="main-column">
+          <section class="panel">
+            <div class="panel-heading">
+              <h2>Join a room</h2>
+              <p>Enter your name and room, then start voice.</p>
+            </div>
+
+            <form id="join-form" class="join-form">
+              <div class="field-grid">
+                <label class="field">
+                  <span>Display name</span>
+                  <input id="name" name="name" maxlength="32" placeholder="Guest" />
+                </label>
+
+                <label class="field">
+                  <span>Room</span>
+                  <input id="room" name="room" maxlength="32" value="lobby" />
+                </label>
+              </div>
+
+              <div class="actions">
+                <button id="connect-button" type="submit">Join voice</button>
+                <button id="disconnect-button" type="button" disabled>Leave</button>
+                <button id="mute-button" type="button" disabled>Mute</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="panel chat-panel">
+            <div class="panel-heading">
+              <h2>Room chat</h2>
+              <p>Send quick text updates to everyone in this room.</p>
+            </div>
+
+            <ul id="chat-list" class="chat-list" aria-live="polite"></ul>
+
+            <form id="chat-form" class="chat-form">
+              <label class="sr-only" for="chat-input">Message</label>
+              <input
+                id="chat-input"
+                name="chat"
+                maxlength="500"
+                placeholder="Write a message"
+                disabled
+              />
+              <button id="chat-send-button" type="submit" disabled>Send</button>
+            </form>
+          </section>
+        </section>
+
+        <section class="panel participants-panel">
+          <div class="participants-heading">
+            <h2>Participants</h2>
+            <span class="count-pill" id="participant-count">0</span>
+          </div>
+          <ul id="participant-list" class="participant-list"></ul>
+        </section>
+      </section>
+    </main>
+
+    <div id="remote-audio" aria-hidden="true"></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
